@@ -150,6 +150,8 @@ bool poll_gpio(int gpio) {
       if (len >= 0) {
         buf[len] = '\0';
       }
+      // TODO: http://b/25317933 Handle the case where read()
+      // might result in multiple events being read.
       if (buf[0] == '0') {
         LOG(INFO) << "First interrupt with value 0 ignored.";
         sawZeroValue = true;
