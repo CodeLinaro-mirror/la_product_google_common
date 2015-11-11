@@ -18,7 +18,7 @@ LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 LOCAL_MODULE := gpio_playground
 LOCAL_SRC_FILES := gpio_playground.cpp
-LOCAL_SHARED_LIBRARIES := libchrome libchromeos libchromeos-stream
+LOCAL_SHARED_LIBRARIES := libchrome libbrillo libbrillo-stream
 LOCAL_C_INCLUDES := external/gtest/include
 LOCAL_CFLAGS := -Wall -Werror
 include $(BUILD_EXECUTABLE)
