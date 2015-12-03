@@ -20,5 +20,5 @@ LOCAL_MODULE := gpio_playground
 LOCAL_SRC_FILES := gpio_playground.cpp
 LOCAL_SHARED_LIBRARIES := libchrome libbrillo libbrillo-stream
 LOCAL_C_INCLUDES := external/gtest/include
-LOCAL_CFLAGS := -Wall -Werror
+LOCAL_CFLAGS := -Wall -Werror -Wno-error=unused-parameter
 include $(BUILD_EXECUTABLE)

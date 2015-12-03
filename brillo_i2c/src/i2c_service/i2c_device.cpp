@@ -77,8 +77,8 @@ int I2CDevice::Send(struct i2c_msg messages[],
   // Sending messages requires them to be wrapped in the i2c_rdwr_ioctl_data
   // struct and sending them using the I2C_RDWR ioctl.
   struct i2c_rdwr_ioctl_data data = {
-    msgs: messages,
-    nmsgs: count
+    .msgs = messages,
+    .nmsgs = count
   };
   int rc = ioctl(fd_, I2C_RDWR, &data);
   if (rc < 0) {
@@ -95,10 +95,10 @@ int I2CDevice::SetRegister(const uint8_t register_address,
   uint8_t outbuf[] = {register_address, value};
   struct i2c_msg messages[1];
   messages[0] = {
-    addr: address_,
-    flags: 0,
-    len: sizeof(outbuf),
-    buf: outbuf
+    .addr = address_,
+    .flags = 0,
+    .len = sizeof(outbuf),
+    .buf = outbuf
   };
   return Send(messages, 1);
 }
@@ -113,17 +113,17 @@ int I2CDevice::GetRegister(const uint8_t register_address,
   uint8_t outbuf = register_address;
   // Both messages need the addr value set.
   messages[0] = {
-    addr: address_,
-    flags: 0,
-    len: 1,
-    buf: &outbuf
+    .addr = address_,
+    .flags = 0,
+    .len = 1,
+    .buf = &outbuf
   };
   // Needs to pass the I2C_M_RD flag in order to get the value.
   messages[1] = {
-    addr: address_,
-    flags: I2C_M_RD,
-    len: 1,
-    buf: &value,
+    .addr = address_,
+    .flags = I2C_M_RD,
+    .len = 1,
+    .buf = &value,
   };
   // Will contain the register value.
   int rc = Send(messages, 2);
