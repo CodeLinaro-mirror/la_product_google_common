@@ -16,7 +16,7 @@ LOCAL_PATH := $(call my-dir)
 
 include $(CLEAR_VARS)
 LOCAL_MODULE := testservice
-LOCAL_REQUIRED_MODULES := init.testservice.rc
+LOCAL_REQUIRED_MODULES := testservice.rc
 LOCAL_SRC_FILES := testservice.cpp
 LOCAL_SHARED_LIBRARIES := libc libbase
 LOCAL_CFLAGS := -Werror
@@ -24,7 +24,7 @@ include $(BUILD_EXECUTABLE)
 
 ifdef INITRC_TEMPLATE
 include $(CLEAR_VARS)
-LOCAL_MODULE := init.testservice.rc
+LOCAL_MODULE := testservice.rc
 LOCAL_MODULE_CLASS := ETC
 LOCAL_MODULE_PATH := $(PRODUCT_OUT)/$(TARGET_COPY_OUT_INITRCD)
 
