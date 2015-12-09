@@ -21,7 +21,7 @@
 #include <fcntl.h>
 #include <linux/i2c.h>
 #include <linux/i2c-dev.h>
-#include <base/logging.h>
+#include <android-base/logging.h>
 
 
 class I2CDevice {
