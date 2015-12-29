@@ -1,0 +1,4 @@
+service example_service /system/bin/brillo_example_service
+    class main
+    user system
+    group system

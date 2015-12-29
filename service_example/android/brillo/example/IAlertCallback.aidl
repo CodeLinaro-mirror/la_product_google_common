@@ -14,18 +14,12 @@
  * limitations under the License.
  */
 
-#define LOG_TAG "testservice"
+package android.brillo.example;
 
-#include <unistd.h>
-
-#include <android-base/logging.h>
-
-int main(int argc __unused, char **argv __unused) {
-    LOG(INFO) << "starting";
-    while (1) {
-        LOG(INFO) << "loop iteration";
-        sleep(5);
-    }
-    LOG(INFO) << "exiting";
-    return 0;
+// Interface for a callback object that is to be registered with
+// IExampleService.
+interface IAlertCallback {
+  // This should be a oneway call since we don't want services to be blocked on
+  // clients.
+  oneway void OnNLogEventsReceivedCallback(int n);
 }
