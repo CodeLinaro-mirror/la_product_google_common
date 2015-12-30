@@ -21,6 +21,7 @@ include $(CLEAR_VARS)
 LOCAL_MODULE := lights-hal-example-app
 LOCAL_MODULE_TAGS := optional
 LOCAL_SRC_FILES := hal-example-app.cpp
+LOCAL_CFLAGS := -Wall -Werror
 LOCAL_SHARED_LIBRARIES := \
   libc \
   libhardware \
