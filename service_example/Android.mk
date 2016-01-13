@@ -11,29 +11,40 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+#
 
 LOCAL_PATH := $(call my-dir)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := testservice
-LOCAL_REQUIRED_MODULES := testservice.rc
-LOCAL_SRC_FILES := testservice.cpp
-LOCAL_SHARED_LIBRARIES := libc libbase
-LOCAL_CFLAGS := -Werror
+LOCAL_MODULE := brillo_example_service
+LOCAL_SRC_FILES := \
+    brillo_example_service.cpp \
+    android/brillo/example/IAlertCallback.aidl \
+    android/brillo/example/IExampleService.aidl
+LOCAL_AIDL_INCLUDES := $(LOCAL_PATH)
+LOCAL_CFLAGS := -Wall
+LOCAL_SHARED_LIBRARIES := \
+    libbinder \
+    libbrillo \
+    libbrillo-binder \
+    libchrome \
+    libutils
+LOCAL_INIT_RC := example_service.rc
 include $(BUILD_EXECUTABLE)
 
-ifdef INITRC_TEMPLATE
 include $(CLEAR_VARS)
-LOCAL_MODULE := testservice.rc
-LOCAL_MODULE_CLASS := ETC
-LOCAL_MODULE_PATH := $(PRODUCT_OUT)/$(TARGET_COPY_OUT_INITRCD)
-
-include $(BUILD_SYSTEM)/base_rules.mk
-
-.PHONY: $(LOCAL_BUILT_MODULE)
-$(LOCAL_BUILT_MODULE): my_args := arg1 arg2
-$(LOCAL_BUILT_MODULE): my_groups := inet
-$(LOCAL_BUILT_MODULE): $(INITRC_TEMPLATE)
-	$(call generate-initrc-file,testservice,$(my_args),\
-		$(my_groups))
-endif
+LOCAL_MODULE := brillo_example_client
+LOCAL_SRC_FILES := \
+    brillo_example_client.cpp \
+    android/brillo/example/IAlertCallback.aidl \
+    android/brillo/example/IExampleService.aidl
+LOCAL_AIDL_INCLUDES := $(LOCAL_PATH)
+LOCAL_CFLAGS := -Wall
+LOCAL_SHARED_LIBRARIES := \
+    libbinder \
+    libbrillo \
+    libbrillo-binder \
+    libchrome \
+    libcutils \
+    libutils
+include $(BUILD_EXECUTABLE)
