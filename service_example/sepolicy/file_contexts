@@ -1,0 +1,3 @@
+# Associate the example service's executable with the domain defined in
+# brillo_example_service.te.
+/system/bin/brillo_example_service     u:object_r:brillo_example_service_exec:s0

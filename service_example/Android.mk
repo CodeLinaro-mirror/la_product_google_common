@@ -29,7 +29,9 @@ LOCAL_SHARED_LIBRARIES := \
     libbrillo-binder \
     libchrome \
     libutils
-LOCAL_INIT_RC := example_service.rc
+# Uncomment the following line to have this service started automatically on
+# boot by init.
+#LOCAL_INIT_RC := example_service.rc
 include $(BUILD_EXECUTABLE)
 
 include $(CLEAR_VARS)

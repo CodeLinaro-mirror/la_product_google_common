@@ -45,7 +45,8 @@ To use this example service/client:
 
         adb shell
 
-    and then start the example service in the background
+    and then start the example service in the background (not required if the
+    service is started by init)
 
         brillo_example_service &
 
@@ -53,7 +54,7 @@ To use this example service/client:
 
         adb logcat
 
-4. In the first terminal, start the example client.
+4. In the first terminal, start the example client as root.
 
         brillo_example_client
 
