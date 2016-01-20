@@ -75,7 +75,7 @@ class Daemon {
     dbus::MessageWriter writer(response.get());
     writer.AppendInt32(token);
     ALOGI("Replying to request with token %d", token);
-    response_sender.Run(response.Pass());
+    response_sender.Run(std::move(response));
   }
 
   scoped_refptr<dbus::Bus> bus_;
