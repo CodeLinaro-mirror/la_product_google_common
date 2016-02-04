@@ -73,7 +73,7 @@ int main() {
   brillo::BaseMessageLoop message_loop{&message_loop_for_io};
 
   // Initialize a binder watcher.
-  brillo::BinderWatcher watcher;
+  brillo::BinderWatcher watcher(&message_loop);
   watcher.Init();
 
   // Run the message loop.

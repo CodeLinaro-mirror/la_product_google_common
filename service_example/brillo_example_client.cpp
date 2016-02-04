@@ -49,7 +49,7 @@ class AlertCallback : public android::brillo::example::BnAlertCallback {
 void StdinCallback(
     android::sp<android::brillo::example::IExampleService> service) {
   std::string line;
-  std::cin >> line;
+  std::getline(std::cin, line);
   service->Log(android::String16(line.c_str()));
 }
 
@@ -73,7 +73,7 @@ int main() {
   brillo::BaseMessageLoop message_loop{&message_loop_for_io};
 
   // Initialize a binder watcher.
-  brillo::BinderWatcher watcher;
+  brillo::BinderWatcher watcher(&message_loop);
   watcher.Init();
 
   // Poll stdin.
