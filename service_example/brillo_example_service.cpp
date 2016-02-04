@@ -20,6 +20,7 @@
 #include <binder/IServiceManager.h>
 #include <binder/Status.h>
 #include <brillo/binder_watcher.h>
+#include <brillo/message_loops/base_message_loop.h>
 #include <brillo/syslog_logging.h>
 #include <utils/String16.h>
 
@@ -68,13 +69,13 @@ int main() {
       "Failed to get IExampleService binder from service manager!";
 
   // Create a message loop.
-  // TODO(ralphnathan): Change this to brillo::BaseMessageLoop.
   base::MessageLoopForIO message_loop_for_io;
+  brillo::BaseMessageLoop message_loop{&message_loop_for_io};
 
   // Initialize a binder watcher.
   brillo::BinderWatcher watcher;
   watcher.Init();
 
   // Run the message loop.
-  message_loop_for_io.Run();
+  message_loop.Run();
 }

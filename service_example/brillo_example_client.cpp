@@ -69,15 +69,14 @@ int main() {
   service->RegisterCallback(cbo, 3);
 
   // Create a message loop.
-  // TODO(ralphnathan): Change this to brillo::BaseMessageLoop.
   base::MessageLoopForIO message_loop_for_io;
+  brillo::BaseMessageLoop message_loop{&message_loop_for_io};
 
   // Initialize a binder watcher.
   brillo::BinderWatcher watcher;
   watcher.Init();
 
   // Poll stdin.
-  brillo::BaseMessageLoop message_loop(&message_loop_for_io);
   base::Closure stdin_callback = base::Bind(&StdinCallback, service);
   message_loop.WatchFileDescriptor(
       STDIN_FILENO, brillo::BaseMessageLoop::kWatchRead, true, stdin_callback);
