@@ -30,7 +30,9 @@ include $(BUILD_SHARED_LIBRARY)
 # Example app that uses sensors HAL.
 include $(CLEAR_VARS)
 LOCAL_MODULE := sensors-hal-example-app
-LOCAL_MODULE_TAGS := optional
+ifdef BRILLO
+LOCAL_MODULE_TAGS := eng
+endif
 LOCAL_SRC_FILES := hal-example-app.cpp
 LOCAL_CFLAGS := -Wno-unused-parameter
 LOCAL_SHARED_LIBRARIES := libhardware
@@ -39,7 +41,9 @@ include $(BUILD_EXECUTABLE)
 # Example app that uses NDK sensors API.
 include $(CLEAR_VARS)
 LOCAL_MODULE := sensors-ndk-example-app
-LOCAL_MODULE_TAGS := optional
+ifdef BRILLO
+LOCAL_MODULE_TAGS := eng
+endif
 LOCAL_SRC_FILES := ndk-example-app.cpp
 LOCAL_CFLAGS := -Wno-unused-parameter
 LOCAL_SHARED_LIBRARIES := libsensor
