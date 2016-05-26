@@ -16,6 +16,8 @@
 
 #include <unistd.h>
 
+#include <memory>
+
 #include <dbus/bus.h>
 #include <dbus/message.h>
 #include <dbus/object_proxy.h>
@@ -44,7 +46,7 @@ int main(int argc, char *argv[]) {
     writer.AppendInt32(token);
 
     ALOGI("Calling %s with %d", dbus_example::kMethodName, token);
-    scoped_ptr<dbus::Response> response(
+    std::unique_ptr<dbus::Response> response(
         proxy->CallMethodAndBlock(
             &method_call, dbus::ObjectProxy::TIMEOUT_USE_DEFAULT));
     if (!response) {

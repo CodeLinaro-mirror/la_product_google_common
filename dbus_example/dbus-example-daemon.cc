@@ -14,10 +14,11 @@
  * limitations under the License.
  */
 
+#include <memory>
+
 #include <base/at_exit.h>
 #include <base/bind.h>
 #include <base/memory/ref_counted.h>
-#include <base/memory/scoped_ptr.h>
 #include <base/message_loop/message_loop.h>
 #include <base/run_loop.h>
 #include <dbus/bus.h>
@@ -64,13 +65,13 @@ class Daemon {
     dbus::MessageReader reader(method_call);
     if (!reader.PopInt32(&token)) {
       ALOGE("Request didn't have token");
-      response_sender.Run(scoped_ptr<dbus::Response>(
+      response_sender.Run(std::unique_ptr<dbus::Response>(
           dbus::ErrorResponse::FromMethodCall(method_call,
               DBUS_ERROR_INVALID_ARGS, "Expected token argument")));
       return;
     }
 
-    scoped_ptr<dbus::Response> response =
+    std::unique_ptr<dbus::Response> response =
         dbus::Response::FromMethodCall(method_call);
     dbus::MessageWriter writer(response.get());
     writer.AppendInt32(token);
