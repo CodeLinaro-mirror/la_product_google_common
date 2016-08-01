@@ -17,9 +17,6 @@ LOCAL_PATH := $(call my-dir)
 
 include $(CLEAR_VARS)
 LOCAL_MODULE := brillo_camera_client
-ifdef BRILLO
-LOCAL_MODULE_TAGS := eng
-endif  # defined(BRILLO)
 LOCAL_CFLAGS := -Wall -Werror
 LOCAL_SHARED_LIBRARIES := \
     libbinder \
